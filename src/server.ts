@@ -5,16 +5,29 @@ import swaggerUi from 'swagger-ui-express';
 import yaml from 'yamljs';
 import dotenv from 'dotenv';
 import path from 'path';
-
 import { createTodoRoutes } from './routes/todo.routes';
 import { createHealthRoutes } from './routes/health.routes';
 import { errorHandler } from './middleware/error.middleware';
+import { Server } from 'http';
+import session from 'express-session';
 
 dotenv.config();
 
 export const app = express(); // export permet à supertest de démarrer le serveur pour nous par magie! (<3)
 const port = process.env.PORT || 3001;
 
+const sessionConfig = {
+    name: "userAuth", 
+    secret: process.env.COOKIE_SECRET || 'balls', 
+    cookie: {
+        maxAge: 1000 * 60 * 60, 
+        secure: false, 
+        httpOnly: false,
+    },
+    resave: false,
+    saveUninitialized: false,
+};
+app.use(session(sessionConfig));
 app.use(helmet());
 app.use(cors({
   origin: '*',

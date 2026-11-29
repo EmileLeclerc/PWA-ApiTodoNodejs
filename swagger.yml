@@ -8,6 +8,8 @@ paths:
   /todos:
     get:
       summary: Get all todos
+      tags: 
+      - "todo"
       responses:
         200:
           description: Successful response
@@ -27,6 +29,8 @@ paths:
   /todo:
     post:
       summary: Create a new todo
+      tags: 
+      - "todo"
       requestBody:
         required: true
         content:
@@ -62,6 +66,8 @@ paths:
           type: string
     patch:
       summary: Update a todo's completion status
+      tags: 
+      - "todo"
       requestBody:
         required: true
         content:
@@ -83,6 +89,8 @@ paths:
               example: "Bad todo"
     delete:
       summary: Delete a todo
+      tags: 
+      - "todo"      
       responses:
         204:
           description: Todo deleted
@@ -93,6 +101,8 @@ paths:
               example: "Bad todo"
     get:
       summary: Get todo by id
+      tags: 
+      - "todo"
       responses:
         200:
           description: successful response
@@ -109,3 +119,201 @@ paths:
           content:
             text/plain:
               example: "Bad todo"
+  /register:
+    post:
+      summary: create an account 
+      tags:  
+       - "auth"
+      requestBody:
+        required: true
+        content: 
+          application/json:
+            schema:
+              type: object
+              required:
+                - username
+                - password
+            example:
+              username: username
+              password: password
+            responses:
+        200:
+          description: Successful response
+          content:
+            application/json:
+  /login:
+    get:
+      summary: log in
+      tags: 
+      - "auth"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - username
+                - password
+            example:
+              username: username
+              password: password
+  /rooms:
+    get:
+      summary: Get all rooms
+      tags: 
+      - "room"
+      responses:
+        200:
+          description: Successful response
+          content:
+            application/json:
+              example:
+                - id: "550e8400-e29b-41d4-a716-446655440000"
+                  bedroomNumber: "405"
+                  bedroomType: "large"
+                  description: "big room with 2 beds and like a view on a lake or something"
+                  nbMaxClients: "4"
+                  sizeM2: "100"
+                  bed1: "queen"
+                  bed2: "queen"
+                  price: "145.67"
+                  hotelName: "bringus bongus"
+                  createdAt: "2023-10-19T00:00:00.000Z"
+                  updatedAt: "2023-10-19T00:00:00.000Z"
+                - id: "550e8400-e29b-41d4-a716-446255440000"
+                  bedroomNumber: "405"
+                  bedroomType: "small"
+                  description: "small room with 1 bed and like 0 windows or something"
+                  nbMaxClients: "2"
+                  sizeM2: "50"
+                  bed1: "queen"
+                  bed2: null
+                  price: "145.67"
+                  hotelName: "bingus brongus"
+                  createdAt: "2023-10-19T00:00:00.000Z"
+                  updatedAt: "2023-10-19T00:00:00.000Z"
+  /room:
+    post:
+      summary: Create a new room
+      tags: 
+      - "room"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              example:
+                  bedroomNumber: "405"
+                  bedroomType: "large"
+                  description: "big room with 2 beds and like a view on a lake or something"
+                  nbMaxClients: "4"
+                  sizeM2: "100"
+                  bed1: "queen"
+                  bed2: "queen"
+                  price: "145.67"
+                  hotelName: "bringus bongus"
+                  createdAt: "2023-10-19T00:00:00.000Z"
+                  updatedAt: "2023-10-19T00:00:00.000Z"
+      responses:
+        201:
+          description: room created
+          content:
+            application/json:
+              example:
+                id: "550e8400-e29b-41d4-a716-446655440000"
+                bedroomNumber: "405"
+                bedroomType: "large"
+                description: "big room with 2 beds and like a view on a lake or something"
+                nbMaxClients: "4"
+                sizeM2: "100"
+                bed1: "queen"
+                bed2: "queen"
+                price: "145.67"
+                hotelName: "bringus bongus"
+                createdAt: "2023-10-19T00:00:00.000Z"
+                updatedAt: "2023-10-19T00:00:00.000Z"
+        400:
+          description: Bad request
+          content:
+            text/plain:
+              example: "Bad room"
+  /room/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        description: The ID of the room
+        schema:
+          type: string
+    patch:
+      summary: Update a room
+      tags: 
+      - "room"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              example:
+                id: "550e8400-e29b-41d4-a716-446655440000"
+                bedroomNumber: "405"
+                bedroomType: "large"
+                description: "big room with 2 beds and like a view on a lake or something"
+                nbMaxClients: "4"
+                sizeM2: "100"
+                bed1: "queen"
+                bed2: "queen"
+                price: "145.67"
+                hotelName: "bringus bongus"
+                createdAt: "2023-10-19T00:00:00.000Z"
+                updatedAt: "2023-10-19T00:00:00.000Z"
+      responses:
+        204:
+          description: room patched
+        400:
+          description: Bad request
+          content:
+            text/plain:
+              example: "Bad room"
+    delete:
+      summary: Delete a room
+      tags: 
+      - "room"      
+      responses:
+        204:
+          description: room deleted
+        400:
+          description: Bad request
+          content:
+            text/plain:
+              example: "Bad room"
+    get:
+      summary: Get room by id
+      tags: 
+      - "room"
+      responses:
+        200:
+          description: successful response
+          content:
+            application/json:
+              example:
+                id: "550e8400-e29b-41d4-a716-446655440000"
+                bedroomNumber: "405"
+                bedroomType: "large"
+                description: "big room with 2 beds and like a view on a lake or something"
+                nbMaxClients: "4"
+                sizeM2: "100"
+                bed1: "queen"
+                bed2: "queen"
+                price: "145.67"
+                hotelName: "bringus bongus"
+                createdAt: "2023-10-19T00:00:00.000Z"
+                updatedAt: "2023-10-19T00:00:00.000Z"
+        400:
+          description: Bad request
+          content:
+            text/plain:
+              example: "Bad room"
