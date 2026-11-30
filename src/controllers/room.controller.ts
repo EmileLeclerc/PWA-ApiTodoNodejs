@@ -30,7 +30,6 @@ export class RoomController {
     };
 
     createRoom = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
-        // pour accéder au corps de la requête, on utilise req.body
         const roomRequest: CreateRoomRequest = req.body;
         try {
             const room = await roomService.createRoom(roomRequest);

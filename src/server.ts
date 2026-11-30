@@ -18,7 +18,7 @@ const port = process.env.PORT || 3001;
 
 const sessionConfig = {
     name: "userAuth", 
-    secret: process.env.COOKIE_SECRET || 'balls', 
+    secret: process.env.COOKIE_SECRET || 'default', 
     cookie: {
         maxAge: 1000 * 60 * 60, 
         secure: false, 
