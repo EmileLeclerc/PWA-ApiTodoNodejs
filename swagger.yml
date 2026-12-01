@@ -3,7 +3,7 @@ info:
   title: Todo API
   version: 1.0.0
 servers:
-- url: https://localhost/api/
+- url: http://localhost:3001/api/
 paths:
   /todos:
     get:

@@ -6,6 +6,8 @@ import yaml from 'yamljs';
 import dotenv from 'dotenv';
 import path from 'path';
 import { createTodoRoutes } from './routes/todo.routes';
+import { createRoomRoutes } from './routes/room.routes';
+import { createAuthRoutes } from './routes/auth.routes';
 import { createHealthRoutes } from './routes/health.routes';
 import { errorHandler } from './middleware/error.middleware';
 import { Server } from 'http';
@@ -38,6 +40,8 @@ app.use(express.json());
 
 
 app.use('/api', createTodoRoutes());
+app.use('/api', createRoomRoutes());
+app.use('/api', createAuthRoutes());
 app.use('/', createHealthRoutes());
 // fix de mathieu
 if (process.env.NODE_ENV !== 'production') {
