@@ -29,7 +29,12 @@ export class AuthController {
         }
     };
 
-    //logout{
-
-    //};
+    logout = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+        try {
+            req.session.user = null;
+            res.status(200).json({ message: `you have been logged out`});
+        } catch (error) {
+            next(error);
+        }
+    };
 }

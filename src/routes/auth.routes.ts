@@ -7,7 +7,8 @@ export const createAuthRoutes = (): Router => {
 
     const router = Router();
 
-    router.get('/register', authController.register);
-    router.get('/login', authController.login);
+    router.post('/register', authController.register);
+    router.post('/login', authController.login);
+    router.post('/logout', authController.login);
     return router;
 };
