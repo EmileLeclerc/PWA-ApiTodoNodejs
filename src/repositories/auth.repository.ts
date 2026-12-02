@@ -34,8 +34,6 @@ export class AuthRepository {
         return result;
     }
 
-
-
     private mapToUser(row: any): User {
         return {
             id: row.id,

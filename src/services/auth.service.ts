@@ -2,7 +2,7 @@ import { userInfo } from 'node:os';
 import { AuthRepository } from '../repositories/auth.repository';
 import { User, LoginRequest, CreateUserRequest } from '../types/user.types';
 import { v4 as uuidv4 } from 'uuid';
-const bcrypt = require('bcrypt');
+import bcrypt from 'bcrypt';
 const authRepository = new AuthRepository();
 
 export class AuthService {
@@ -17,7 +17,7 @@ export class AuthService {
     async createUser(data: CreateUserRequest): Promise<string> {
 
         const id = uuidv4();
-        const hashedPassword = bcrypt.hash(data.password);
+        const hashedPassword = await bcrypt.hash(data.password, 10);
         const user = {
             id,
             username: data.username,
@@ -41,5 +41,6 @@ export class AuthService {
             return null;
         }
     }
+
 }
 
