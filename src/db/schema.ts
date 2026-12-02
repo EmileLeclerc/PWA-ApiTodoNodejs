@@ -22,7 +22,7 @@ export const users = mysqlTable('users', {
 export const rooms = mysqlTable('rooms', {
     id: varchar('id', { length: 36 }).primaryKey(),
     bedroomNumber: int('bedroom_number').notNull(),
-    bedroomType: varchar('is_completed', { length: 20 }).notNull(),
+    bedroomType: varchar('bedroom_type', { length: 20 }).notNull(),
     description: varchar('description', { length: 500 } ).notNull(),
     nbMaxClients: int('nb_max_clients').notNull(),
     sizeM2: int('size_m2').notNull(),
