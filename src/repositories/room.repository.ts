@@ -29,15 +29,6 @@ export class RoomRepository {
         return result;
     }
 
-    async recieveRoomFromHotel(room: Room): Promise<Room> {//no this isnt real yet
-        await db.insert(rooms).values(room);
-
-        const result = await this.findById(room.id);
-        if (!result) {
-            throw new NotFoundError('Invalid room ID');
-        }
-        return result;
-    }
 
     async delete(id: string): Promise<void> {
         await this.findById(id);
@@ -50,18 +41,44 @@ export class RoomRepository {
         return this.findById(id) as Promise<Room>;
     }
 
+    async getHotelRooms(fromDate: string, toDate: string) {
+        let res: Response;
+        const params = new URLSearchParams({
+            from: fromDate,
+            to: toDate,
+        });
+        try {
+            const response = await fetch("https://api.mathismathis.world/api/bedrooms/available/quadrivago" + params ,{
+                method: "GET",
+                headers: {
+                    "Content-Type": "application/json",
+                    "app-id": "OIPIERFERJUIFHEMRF98MRF8OUI3HMFIUHEMRFUIEHMFIUERHFUER5GRTHR",
+                    "client-id": "IJFORIUG498U98G45UOGIRMHELIUGMHERGUIHMREGMRIGIEMGITJHEEF"
+                },
+            });
+        } catch {
+            throw new Error("no server connection");
+        }
+
+    }
+
+    async payment() {
+
+    }
+
     private mapToRoom(row: any): Room {
         return {
           id : row.id,
           bedroomNumber : row.bedroomNumber,
-          bedroomType : row.bedroomType,
+          bedroomTypeId : row.bedroomTypeId,
           description : row.description,
           nbMaxClients : row.nbMaxClients,
-          sizeM2 : row.sizeM2,
+          sizeInMeterSquare: row.sizeInMeterSquare,
+          nbBeds : row.nbBeds,  
           bed1 : row.bed1,
           bed2 : row.bed2,
           price : row.price,
-          hotelName : row.hotelName,
+          nomHotel : row.nomHotel,
           createdAt : row.createdAt,
           updatedAt : row.updatedAt
         };

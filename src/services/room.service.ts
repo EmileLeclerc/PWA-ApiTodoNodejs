@@ -21,14 +21,15 @@ export class RoomService {
         const room = {
             id,
             bedroomNumber: data.bedroomNumber,
-            bedroomType: data.bedroomType,
+            bedroomTypeId: data.bedroomTypeId,
             description: data.description,
             nbMaxClients: data.nbMaxClients,
-            sizeM2: data.sizeM2,
+            sizeInMeterSquare: data.sizeInMeterSquare,
+            nbBeds: data.nbBeds,
             bed1: data.bed1,
             bed2: data.bed2,
             price: data.price,
-            hotelName: data.hotelName,
+            nomHotel: data.nomHotel,
             createdAt: now,
             updatedAt: now
         };
@@ -39,16 +40,17 @@ export class RoomService {
     async updateRoom(id: string, data: UpdateRoomRequest): Promise<Room | null> {
         const roomToUpdate = await this.getRoomById(id);
 
-        roomToUpdate.updatedAt = new Date();
         roomToUpdate.bedroomNumber = data.bedroomNumber;
-        roomToUpdate.bedroomType = data.bedroomType;
+        roomToUpdate.bedroomTypeId = data.bedroomTypeId;
         roomToUpdate.description = data.description;
         roomToUpdate.nbMaxClients = data.nbMaxClients;
-        roomToUpdate.sizeM2 = data.sizeM2;
+        roomToUpdate.sizeInMeterSquare = data.sizeInMeterSquare;
+        roomToUpdate.nbBeds = data.nbBeds;
         roomToUpdate.bed1 = data.bed1;
         roomToUpdate.bed2 = data.bed2;
         roomToUpdate.price = data.price;
-        roomToUpdate.hotelName = data.hotelName;
+        roomToUpdate.nomHotel = data.nomHotel;
+        roomToUpdate.updatedAt = new Date();
 
         await roomRepository.update(id, roomToUpdate);
         return roomToUpdate;
@@ -59,5 +61,10 @@ export class RoomService {
         await roomRepository.delete(id);
         return roomToUpdate;
     }
+
+    async getHotelRooms(from: string, to: string) {
+        await roomRepository.getHotelRooms(from, to);
+    }
+
 }
 

@@ -171,26 +171,26 @@ paths:
               example:
                 - id: "550e8400-e29b-41d4-a716-446655440000"
                   bedroomNumber: "405"
-                  bedroomType: "large"
+                  bedroomTypeId: "large"
                   description: "big room with 2 beds and like a view on a lake or something"
                   nbMaxClients: "4"
-                  sizeM2: "100"
+                  sizeInMeterSquare: "100"
                   bed1: "queen"
                   bed2: "queen"
                   price: "145.67"
-                  hotelName: "bringus bongus"
+                  nomHotel: "bringus bongus"
                   createdAt: "2023-10-19T00:00:00.000Z"
                   updatedAt: "2023-10-19T00:00:00.000Z"
                 - id: "550e8400-e29b-41d4-a716-446255440000"
                   bedroomNumber: "405"
-                  bedroomType: "small"
+                  bedroomTypeId: "small"
                   description: "small room with 1 bed and like 0 windows or something"
                   nbMaxClients: "2"
-                  sizeM2: "50"
+                  sizeInMeterSquare: "50"
                   bed1: "queen"
                   bed2: null
                   price: "145.67"
-                  hotelName: "bingus brongus"
+                  nomHotel: "bingus brongus"
                   createdAt: "2023-10-19T00:00:00.000Z"
                   updatedAt: "2023-10-19T00:00:00.000Z"
   /room:
@@ -206,14 +206,14 @@ paths:
               type: object
               example:
                   bedroomNumber: "405"
-                  bedroomType: "large"
+                  bedroomTypeId: "large"
                   description: "big room with 2 beds and like a view on a lake or something"
                   nbMaxClients: "4"
-                  sizeM2: "100"
+                  sizeInMeterSquare: "100"
                   bed1: "queen"
                   bed2: "queen"
                   price: "145.67"
-                  hotelName: "bringus bongus"
+                  nomHotel: "bringus bongus"
                   createdAt: "2023-10-19T00:00:00.000Z"
                   updatedAt: "2023-10-19T00:00:00.000Z"
       responses:
@@ -224,14 +224,14 @@ paths:
               example:
                 id: "550e8400-e29b-41d4-a716-446655440000"
                 bedroomNumber: "405"
-                bedroomType: "large"
+                bedroomTypeId: "large"
                 description: "big room with 2 beds and like a view on a lake or something"
                 nbMaxClients: "4"
-                sizeM2: "100"
+                sizeInMeterSquare: "100"
                 bed1: "queen"
                 bed2: "queen"
                 price: "145.67"
-                hotelName: "bringus bongus"
+                nomHotel: "bringus bongus"
                 createdAt: "2023-10-19T00:00:00.000Z"
                 updatedAt: "2023-10-19T00:00:00.000Z"
         400:
@@ -239,6 +239,8 @@ paths:
           content:
             text/plain:
               example: "Bad room"
+    get:
+      summary: get rooms from hotel
   /room/{id}:
     parameters:
       - name: id
@@ -260,14 +262,14 @@ paths:
               example:
                 id: "550e8400-e29b-41d4-a716-446655440000"
                 bedroomNumber: "405"
-                bedroomType: "large"
+                bedroomTypeId: "large"
                 description: "big room with 2 beds and like a view on a lake or something"
                 nbMaxClients: "4"
-                sizeM2: "100"
+                sizeInMeterSquare: "100"
                 bed1: "queen"
                 bed2: "queen"
                 price: "145.67"
-                hotelName: "bringus bongus"
+                nomHotel: "bringus bongus"
                 createdAt: "2023-10-19T00:00:00.000Z"
                 updatedAt: "2023-10-19T00:00:00.000Z"
       responses:
@@ -302,14 +304,14 @@ paths:
               example:
                 id: "550e8400-e29b-41d4-a716-446655440000"
                 bedroomNumber: "405"
-                bedroomType: "large"
+                bedroomTypeId: "large"
                 description: "big room with 2 beds and like a view on a lake or something"
                 nbMaxClients: "4"
-                sizeM2: "100"
+                sizeInMeterSquare: "100"
                 bed1: "queen"
                 bed2: "queen"
                 price: "145.67"
-                hotelName: "bringus bongus"
+                nomHotel: "bringus bongus"
                 createdAt: "2023-10-19T00:00:00.000Z"
                 updatedAt: "2023-10-19T00:00:00.000Z"
         400:

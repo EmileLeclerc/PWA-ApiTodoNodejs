@@ -22,14 +22,15 @@ export const users = mysqlTable('users', {
 export const rooms = mysqlTable('rooms', {
     id: varchar('id', { length: 36 }).primaryKey(),
     bedroomNumber: int('bedroom_number').notNull(),
-    bedroomType: varchar('bedroom_type', { length: 20 }).notNull(),
+    bedroomTypeId: varchar('bedroom_type', { length: 20 }).notNull(),
     description: varchar('description', { length: 500 } ).notNull(),
     nbMaxClients: int('nb_max_clients').notNull(),
-    sizeM2: int('size_m2').notNull(),
+    sizeInMeterSquare: int('size_m2').notNull(),
+    nbBeds: int('nb_beds').notNull(),
     bed1: varchar('bed1', { length: 20 }).notNull(),
     bed2: varchar('bed2', { length: 20 }),
     price: int('price').notNull(),
-    hotelName: varchar('hotel_name', { length: 20 }).notNull(),
+    nomHotel: varchar('hotel_name', { length: 20 }).notNull(),
     createdAt: timestamp('created_at').defaultNow().notNull(),
     updatedAt: timestamp('updated_at').defaultNow().onUpdateNow().notNull(),
 });

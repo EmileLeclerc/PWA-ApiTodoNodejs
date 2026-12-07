@@ -67,4 +67,18 @@ export class RoomController {
             next(error);
         }
     }
+
+    getHotelRooms = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+        try {
+            const  from = req.params.from;
+            const  to = req.params.to;
+            if (!from || typeof from !== 'string' && !to || typeof to !== 'string') {
+                res.status(400).json({ error: 'Invalid from/to dates' });
+                return;
+            }
+            const rooms = await roomService.getHotelRooms(from, to);
+        } catch(error) {
+            next(error);
+        }
+    }
 }
