@@ -12,6 +12,6 @@ export const createRoomRoutes = (): Router => {
     router.post('/room', roomController.createRoom);
     router.patch('/room/:id', roomController.updateRoom);
     router.delete('/room/:id', roomController.deleteRoom);
-    router.get('/room/:from/:to', roomController.getHotelRooms);
+    router.get("/room", roomController.getHotelRooms);
     return router;
 };

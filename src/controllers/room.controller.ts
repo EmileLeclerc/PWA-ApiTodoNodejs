@@ -71,8 +71,10 @@ export class RoomController {
     getHotelRooms = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
         try {
             console.log("controller")
-            const  from = req.params.from;
-            const  to = req.params.to;
+            const  from = req.query.from;
+            const to = req.query.to;
+
+            console.log(from, to)
             if (!from || typeof from !== 'string' || !to || typeof to !== 'string') {
                 res.status(400).json({ error: 'Invalid from/to dates' });
                 return;
