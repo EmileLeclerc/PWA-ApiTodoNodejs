@@ -63,7 +63,12 @@ export class RoomService {
     }
 
     async getHotelRooms(from: string, to: string) {
-        await roomRepository.getHotelRooms(from, to);
+        console.log("service")
+
+        const hotelrooms = await roomRepository.getHotelRooms(from, to);
+        console.log("service2" + hotelrooms);
+
+        return hotelrooms;
     }
 
 }
