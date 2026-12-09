@@ -1,5 +1,5 @@
 import { HotelRepository } from '../repositories/hotel.repository';
-import { BookRoomRequest } from '../types/hotel.types';
+import { BookRoomAdminRequest, BookRoomRequest } from '../types/hotel.types';
 import { Room, CreateRoomRequest, UpdateRoomRequest } from '../types/room.types';
 import { v4 as uuidv4 } from 'uuid';
 
@@ -21,6 +21,15 @@ export class HotelService {
         console.log("service")
 
         const response = await hotelRepository.bookRoom(roomRequest);
+        console.log("service2" + response);
+
+        return response;
+    }
+
+    async bookRoomAdmin(roomRequest: BookRoomAdminRequest) {
+        console.log("service")
+
+        const response = await hotelRepository.bookRoomAdmin(roomRequest);
         console.log("service2" + response);
 
         return response;

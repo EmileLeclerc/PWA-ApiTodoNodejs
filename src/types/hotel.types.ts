@@ -6,3 +6,11 @@ export interface BookRoomRequest {
     lastName: string;
     nbClients: number
 }
+
+export interface BookRoomAdminRequest {
+    bedroomNumber: number;
+    beginningAt: string;
+    endAt: string;
+    emailBanque: string;
+    passwordBanque: string
+}
