@@ -15,11 +15,11 @@ export class AuthRepository {
         return this.mapToUser(result[0]);
     }
 
-    async findByUsername(name: string): Promise<User> {
+    async findByEmail(email: string): Promise<User> {
 
-        const result = await db.select().from(users).where(eq(users.username, name)).limit(1);
+        const result = await db.select().from(users).where(eq(users.email, email)).limit(1);
         if (result.length === 0) {
-            throw new NotFoundError('Invalid username');
+            throw new NotFoundError('Invalid email');
         }
         return this.mapToUser(result[0]);
     }
@@ -37,7 +37,9 @@ export class AuthRepository {
     private mapToUser(row: any): User {
         return {
             id: row.id,
-            username: row.username,
+            email: row.email,
+            firstName: row.firstName,
+            lastName: row.lastName,
             passwordHash: row.passwordHash,
             role: row.role
         };

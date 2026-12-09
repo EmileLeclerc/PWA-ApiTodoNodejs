@@ -11,8 +11,8 @@ export class AuthService {
     async getUserById(id: string): Promise<User> {
         return await authRepository.findById(id);
     }
-    async getUserByName(name: string): Promise<User> {
-        return await authRepository.findByUsername(name);
+    async getUserByEmail(name: string): Promise<User> {
+        return await authRepository.findByEmail(name);
     }
     async createUser(data: CreateUserRequest): Promise<string> {
 
@@ -20,7 +20,9 @@ export class AuthService {
         const hashedPassword = await bcrypt.hash(data.password, 10);
         const user = {
             id,
-            username: data.username,
+            email: data.email,
+            firstName: data.firstName,
+            lastName: data.lastName,
             passwordHash: hashedPassword,
             role: "user", 
         };
@@ -29,9 +31,9 @@ export class AuthService {
     }
 
     async login(data: LoginRequest) {
-        const username = data.username;
+        const email = data.email;
 
-        const user = await this.getUserByName(username);
+        const user = await this.getUserByEmail(email);
         const pwmatch = await bcrypt.compare(data.password, user.passwordHash)
 
         if (pwmatch) {

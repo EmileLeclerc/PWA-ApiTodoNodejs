@@ -42,37 +42,6 @@ export class RoomRepository {
         return this.findById(id) as Promise<Room>;
     }
 
-    async getHotelRooms(fromDate: string, toDate: string) {
-        console.log("repository")
-        let res: Response;
-
-        const url = `https://api.mathismathis.world/api/bedrooms/available/quadrivago?from=${fromDate}&to=${toDate}`;
-        console.log(url);
-        try {
-            const response = await fetch(url,{
-                method: "GET",
-                
-                headers: {
-                    "Content-Type": "application/json",
-                    "app-id": "OIPIERFERJUIFHEMRF98MRF8OUI3HMFIUHEMRFUIEHMFIUERHFUER5GRTHR",
-                    "client-id": "IJFORIUG498U98G45UOGIRMHELIUGMHERGUIHMREGMRIGIEMGITJHEEF"
-                },
-            });
-            response.status
-            const payload = await response.json()
-            console.log(JSON.stringify(payload))
-            return payload;
-        } catch {
-            throw new Error("no server connection");
-
-        }
-        
-    }
-
-    async payment() {
-
-    }
-
     private mapToRoom(row: any): Room {
         return {
           id : row.id,

@@ -19,14 +19,14 @@ export class AuthController {
     };
 
     login = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
-        const username = req.body.username;
+        const email = req.body.email;
         const password = req.body.password;
         const user = await authService.login(req.body);
         const pwmatch = await bcrypt.compare(password, user.passwordHash)
         try {
             if (!req.session.user && pwmatch) {
                 req.session.user = user;
-                res.status(200).json({ message: `welcome ${user.username}` });
+                res.status(200).json({ message: `welcome ${user.email}` });
             }
             else if (req.session.user) {
                 res.status(200).json({ message: `log out first` });

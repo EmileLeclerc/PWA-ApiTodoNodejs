@@ -14,7 +14,9 @@ export const todos = mysqlTable('todos', {
 
 export const users = mysqlTable('users', {
     id: varchar('id', { length: 36 }).primaryKey(),
-    username: varchar('username', { length: 50 }).notNull(),
+    email: varchar('email', { length: 50 }).notNull(),
+    firstName: varchar('first_name', { length: 50 }).notNull(),
+    lastName: varchar('last_name', { length: 50 }).notNull(),
     passwordHash: varchar('passwordHash', { length: 500 }).notNull(),
     role: varchar('role', { length: 10 }).notNull(),
 });
