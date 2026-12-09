@@ -5,6 +5,7 @@ import { Room } from '../types/room.types';
 import { db } from '../db/connection';
 import NotFoundError from '../errors/NotFoundError';
 import { response } from 'express';
+import { BookRoomRequest } from '../types/hotel.types';
 
 export class HotelRepository {
 
@@ -34,7 +35,7 @@ export class HotelRepository {
         }
     }
 
-    async book(roomNo: string, begin: string, end: string, fName: string, lName: string, nbClients: string) {
+    async bookRoom(roomRequest: BookRoomRequest) {
         console.log("repository")
         let res: Response;
 
@@ -49,7 +50,9 @@ export class HotelRepository {
                     "app-id": "OIPIERFERJUIFHEMRF98MRF8OUI3HMFIUHEMRFUIEHMFIUERHFUER5GRTHR",
                     "client-id": "IJFORIUG498U98G45UOGIRMHELIUGMHERGUIHMREGMRIGIEMGITJHEEF"
                 },
+                body: JSON.stringify(roomRequest),
             });
+            console.log(JSON.stringify(roomRequest))
             response.status
             const payload = await response.json()
             console.log(JSON.stringify(payload))

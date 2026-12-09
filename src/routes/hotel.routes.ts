@@ -8,5 +8,6 @@ export const createHotelRoutes = (): Router => {
     const router = Router();
 
     router.get("/hotel", hotelController.getHotelRooms);
+    router.post("/hotel/book", hotelController.bookRoom);
     return router;
 };

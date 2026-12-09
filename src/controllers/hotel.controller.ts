@@ -1,6 +1,7 @@
 import { Request, Response, NextFunction } from 'express';
 import { HotelService } from '../services/hotel.service';
 import { CreateRoomRequest } from '../types/room.types';
+import { BookRoomRequest } from '../types/hotel.types';
 
 const hotelService = new HotelService();
 
@@ -23,6 +24,19 @@ export class HotelController {
 
                 res.json(rooms);
             }
+
+        } catch (error) {
+            next(error);
+        }
+    }
+    bookRoom = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+        try {
+            console.log("controller")
+            const roomRequest: BookRoomRequest = req.body;
+                const response = await hotelService.bookRoom(roomRequest);
+                console.log("controller2" + response)
+
+                res.json(response)
 
         } catch (error) {
             next(error);
