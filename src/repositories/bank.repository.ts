@@ -77,7 +77,7 @@ export class BankRepository {
             }
             else {
                 response.status(400);
-                return "grog";
+                return "wrong app or client id";
             }
 
         } catch {

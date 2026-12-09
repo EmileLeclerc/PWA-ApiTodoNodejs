@@ -44,7 +44,7 @@ export class BankController {
                 res.json(response)
             }
             else {
-                res.json("bronkus")
+                res.status(400).json({ error: 'invalid transaction, client or app id' });
             }
         } catch (error) {
             next(error);
