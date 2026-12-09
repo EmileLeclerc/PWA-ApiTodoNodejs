@@ -9,6 +9,7 @@ import { createTodoRoutes } from './routes/todo.routes';
 import { createRoomRoutes } from './routes/room.routes';
 import { createAuthRoutes } from './routes/auth.routes';
 import { createHotelRoutes } from './routes/hotel.routes';
+import { createBankRoutes } from './routes/bank.routes';
 import { createHealthRoutes } from './routes/health.routes';
 import { errorHandler } from './middleware/error.middleware';
 import { Server } from 'http';
@@ -44,6 +45,7 @@ app.use('/api', createTodoRoutes());
 app.use('/api', createRoomRoutes());
 app.use('/api', createHotelRoutes());
 app.use('/api', createAuthRoutes());
+app.use('/api', createBankRoutes());
 app.use('/', createHealthRoutes());
 // fix de mathieu
 if (process.env.NODE_ENV !== 'production') {
