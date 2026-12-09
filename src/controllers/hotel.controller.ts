@@ -1,7 +1,7 @@
 import { Request, Response, NextFunction } from 'express';
 import { HotelService } from '../services/hotel.service';
 import { CreateRoomRequest } from '../types/room.types';
-import { BookRoomRequest, BookRoomAdminRequest } from '../types/hotel.types';
+import { BookRoomRequest, BookRoomAdminRequest, PaymentConfirmation } from '../types/hotel.types';
 
 const hotelService = new HotelService();
 
@@ -44,6 +44,24 @@ export class HotelController {
 
             res.json(response)
 
+        } catch (error) {
+            next(error);
+        }
+    }
+    confirm = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+        try {
+            const paymentConfirmation: PaymentConfirmation = req.body;
+            const transactionId = req.params.transactionId;
+            const appId = req.header("app-id")
+            const clientId = req.header("client-id")
+            if (typeof transactionId == 'string' && typeof clientId == 'string' && typeof appId == 'string') {
+                const response = await hotelService.confirm(paymentConfirmation, transactionId, appId, clientId);
+                console.log(transactionId, appId, clientId)
+                res.json(response)
+            }
+            else {
+                res.status(400).json({ error: 'invalid transaction, client or app id' });
+            }
         } catch (error) {
             next(error);
         }

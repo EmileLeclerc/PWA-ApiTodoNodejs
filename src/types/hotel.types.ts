@@ -14,3 +14,7 @@ export interface BookRoomAdminRequest {
     emailBanque: string;
     passwordBanque: string
 }
+
+export interface PaymentConfirmation {
+    status: string;
+}

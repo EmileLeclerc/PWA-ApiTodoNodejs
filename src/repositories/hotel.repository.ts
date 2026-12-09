@@ -6,6 +6,7 @@ import { db } from '../db/connection';
 import NotFoundError from '../errors/NotFoundError';
 import { response } from 'express';
 import { BookRoomRequest, BookRoomAdminRequest } from '../types/hotel.types';
+import { PaymentConfirmation } from '../types/bank.types';
 
 export class HotelRepository {
 
@@ -84,6 +85,28 @@ export class HotelRepository {
 
         }
     }
+    async confirm(paymentConfirmation: PaymentConfirmation, transactionId: string, appId: string, clientId: string) {
+
+        try {
+            if (appId == "uiHFHUhO1AU13254O65H65h86F9HF0iuHAofAufhuHUSAOFSAHUSAOfahHASFI" && clientId == "ONONGgninsusI333UGSugigsgDSIGIU24I62U57G8BDSIGDSItuyietIUBSIUGBDSIUBDS2") {
+                if (paymentConfirmation.status == "approved") {
+                    console.log(JSON.stringify(paymentConfirmation))
+                    console.log(paymentConfirmation.status)
+                    response.status(200);
+                }
+
+                return;
+            }
+            else {
+                response.status(400);
+                return "wrong app or client id";
+            }
+
+        } catch {
+            throw new Error();
+        }
+    }
+
     async fakeGetHotelRooms(fromDate: string, toDate: string) {
         try {
             const payload = [

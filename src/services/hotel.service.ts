@@ -1,4 +1,5 @@
 import { HotelRepository } from '../repositories/hotel.repository';
+import { PaymentConfirmation } from '../types/bank.types';
 import { BookRoomAdminRequest, BookRoomRequest } from '../types/hotel.types';
 import { Room, CreateRoomRequest, UpdateRoomRequest } from '../types/room.types';
 import { v4 as uuidv4 } from 'uuid';
@@ -26,6 +27,10 @@ export class HotelService {
 
         const response = await hotelRepository.bookRoomAdmin(roomRequest);
 
+        return response;
+    }
+    async confirm(paymentConfirmation: PaymentConfirmation, transactionId: string, appId: string, clientId: string) {
+        const response = await hotelRepository.confirm(paymentConfirmation, transactionId, appId, clientId);
         return response;
     }
 }
