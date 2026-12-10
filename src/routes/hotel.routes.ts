@@ -10,6 +10,6 @@ export const createHotelRoutes = (): Router => {
     router.get("/hotel", hotelController.getHotelRooms);
     router.post("/hotel/book", hotelController.bookRoom);
     router.post("/hotel/bookadmin", hotelController.bookRoomAdmin)
-    router.post("/:transactionId", hotelController.confirm)
+    router.post("/:transactionId", hotelController.confirm) //this one needs to be last
     return router;
 };

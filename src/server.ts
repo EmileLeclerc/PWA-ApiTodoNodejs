@@ -41,12 +41,12 @@ app.use(cors({
 app.use(express.json());
 
 
+app.use('/api', createAuthRoutes());
 app.use('/api', createTodoRoutes());
 app.use('/api', createRoomRoutes());
-app.use('/api', createHotelRoutes());
-app.use('/api', createAuthRoutes());
 app.use('/api', createBankRoutes());
 app.use('/', createHealthRoutes());
+app.use('/api', createHotelRoutes());
 // fix de mathieu
 if (process.env.NODE_ENV !== 'production') {
     const swaggerDocument = yaml.load(path.resolve('swagger.yml'));
