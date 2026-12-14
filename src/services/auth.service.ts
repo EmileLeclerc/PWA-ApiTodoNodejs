@@ -30,17 +30,16 @@ export class AuthService {
         return 'user created, you may now login';
     }
 
-    async login(data: LoginRequest) {
+    async login(data: LoginRequest): Promise<User> {
         const email = data.email;
 
         const user = await this.getUserByEmail(email);
         const pwmatch = await bcrypt.compare(data.password, user.passwordHash)
 
-        if (pwmatch) {
-            //login?
-            return user;
+        if (!pwmatch) {
+            throw "invalid credentials";
         } else {
-            return null;
+            return user;
         }
     }
 

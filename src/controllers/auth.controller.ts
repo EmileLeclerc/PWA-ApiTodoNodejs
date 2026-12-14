@@ -1,7 +1,8 @@
 import { Request, Response, NextFunction } from 'express';
 import { AuthService } from '../services/auth.service';
-import { CreateUserRequest } from '../types/user.types';
+import { CreateUserRequest, User } from '../types/user.types';
 import bcrypt from 'bcrypt';
+import { isNull } from 'drizzle-orm';
 
 const authService = new AuthService();
 
@@ -26,10 +27,10 @@ export class AuthController {
         try {
             if (!req.session.user && pwmatch) {
                 req.session.user = user;
-                res.status(200).json({ message: `welcome ${user.email}` });
+                res.status(200).json({ id: user.id, email: user.email, role: user.role });
             }
             else if (req.session.user) {
-                res.status(200).json({ message: `log out first` });
+                res.status(400).json({ message: `log out first` });
             }
             else if (!pwmatch) {
                 res.status(400).json({ message: `wrong password` });
@@ -39,6 +40,18 @@ export class AuthController {
             next(error);
         }
     };
+
+    whoAmI = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+        if (!req.session.user) {
+            res.status(400).json({ message: `you no one right now, log in first` });
+        }
+        else {
+            const id = req.session.user.id;
+            const email = req.session.user.email;
+            const role = req.session.user.role;
+            res.status(200).json({ id: id, email: email, role: role });
+        }
+    }
 
     logout = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
         try {
