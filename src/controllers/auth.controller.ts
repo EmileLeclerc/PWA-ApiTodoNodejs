@@ -27,7 +27,7 @@ export class AuthController {
         try {
             if (!req.session.user && pwmatch) {
                 req.session.user = user;
-                res.status(200).json({ id: user.id, email: user.email, role: user.role });
+                res.status(200).json({ id: user.id, email: user.email, firstName: user.firstName, lastName:user.lastName, role: user.role });
             }
             else if (req.session.user) {
                 res.status(400).json({ message: `log out first` });
@@ -49,7 +49,9 @@ export class AuthController {
             const id = req.session.user.id;
             const email = req.session.user.email;
             const role = req.session.user.role;
-            res.status(200).json({ id: id, email: email, role: role });
+            const firstName = req.session.user.firstName;
+            const lastName = req.session.user.lastName;
+            res.status(200).json({ id: id, email: email, role: role, firstName: firstName, lastName: lastName });
         }
     }
 
