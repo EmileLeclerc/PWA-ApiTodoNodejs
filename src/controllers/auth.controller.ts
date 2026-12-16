@@ -9,13 +9,23 @@ const authService = new AuthService();
 export class AuthController {
 
     register = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
-        
         const userRequest: CreateUserRequest = req.body;
-        try {
-            const user = await authService.createUser(userRequest);
-            res.status(201).json(user);
-        } catch (error) {
-            next(error);
+        if (typeof userRequest.firstName == 'string' && typeof userRequest.lastName == 'string' && typeof userRequest.password == 'string' && typeof userRequest.email == 'string') {
+            if (userRequest.email !== "" && userRequest.password !== "") {
+
+                try {
+                    const user = await authService.createUser(userRequest);
+                    res.status(201).json(user);
+                } catch (error) {
+                    next(error);
+                }
+            }
+            else {
+                res.status(400).json({ message: `email and password cant be empty` });
+            }
+        }
+        else {
+            res.status(400).json({ message: `invalid credentials` });
         }
     };
 
@@ -27,7 +37,7 @@ export class AuthController {
         try {
             if (!req.session.user && pwmatch) {
                 req.session.user = user;
-                res.status(200).json({ id: user.id, email: user.email, firstName: user.firstName, lastName:user.lastName, role: user.role });
+                res.status(200).json({ id: user.id, email: user.email, role: user.role, firstName: user.firstName, lastName:user.lastName });
             }
             else if (req.session.user) {
                 res.status(400).json({ message: `log out first` });

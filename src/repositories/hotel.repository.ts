@@ -1,13 +1,11 @@
  
-import { eq } from 'drizzle-orm';
-import { rooms } from '../db/schema';
-import { Room } from '../types/room.types';
-import { db } from '../db/connection';
-import NotFoundError from '../errors/NotFoundError';
 import { response } from 'express';
-import { BookRoomRequest, BookRoomAdminRequest } from '../types/hotel.types';
+import { RoomService } from '../services/room.service';
 import { PaymentConfirmation } from '../types/bank.types';
+import { BookRoomAdminRequest, BookRoomRequest } from '../types/hotel.types';
+import { RoomRepository } from './room.repository';
 
+const roomService = new RoomService;
 export class HotelRepository {
 
     async getHotelRooms(fromDate: string, toDate: string) {
@@ -56,7 +54,7 @@ export class HotelRepository {
         }
     }
 
-    async bookRoomAdmin(roomRequest: BookRoomAdminRequest) {
+    async bookRoomAdmin(roomRequest: BookRoomAdminRequest) {//passer toutes les infos de la chambre pis les stocker avec le temps de debut pis de fin
         console.log("repository")
         let res: Response;
 
@@ -73,10 +71,13 @@ export class HotelRepository {
                     "quadrivago-for-bank-app-id": "kmoIUHytrrexdcfgvHBnmKNjuicyFruitryEsDHFCGVhbjki7URYDHXvbjnkjiwOMSid",
                     "quadrivago-for-bank-client-id": "RDCVukmnfecrfgyVROOMVROOMiolmjikjuikjGFEwsfTREDFTYUiknbvfDRtyuikjnIJE"
                 },
-                body: JSON.stringify(roomRequest),
+                body: JSON.stringify({ bedroomNumber: roomRequest.bedroomNumber, beginningAt: roomRequest.beginningAt, endAt: roomRequest.endAt, emailBanque: roomRequest.emailBanque, passwordBanque: roomRequest.passwordBanque }),
             });
             console.log(JSON.stringify(roomRequest))
             response.status
+
+            roomService.createRoom(roomRequest);
+
             const payload = await response.json()
             console.log(JSON.stringify(payload))
             return payload;

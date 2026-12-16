@@ -10,6 +10,8 @@ export interface Room {
     bed2: string;
     price: number;
     nomHotel: string;
+    beginningAt: string;
+    endAt: string;
     createdAt: Date;
     updatedAt: Date;
 }
@@ -25,6 +27,8 @@ export interface CreateRoomRequest {
     bed2: string;
     price: number;
     nomHotel: string;
+    beginningAt: string;
+    endAt: string;
 }
 
 export interface UpdateRoomRequest {
@@ -39,6 +43,8 @@ export interface UpdateRoomRequest {
     bed2: string;
     price: number;
     nomHotel: string;
+    beginningAt: string;
+    endAt: string;
 }
 
 
@@ -54,6 +60,8 @@ export interface RoomResponse {
     bed2: string;
     price: number;
     nomHotel: string;
+    beginningAt: string;
+    endAt: string;
     createdAt: Date;
     updatedAt: Date;
 }

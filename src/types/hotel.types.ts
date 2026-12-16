@@ -8,11 +8,23 @@ export interface BookRoomRequest {
 }
 
 export interface BookRoomAdminRequest {
-    bedroomNumber: number;
     beginningAt: string;
     endAt: string;
     emailBanque: string;
     passwordBanque: string
+    id: string;
+    bedroomNumber: number;
+    bedroomTypeId: string;
+    description: string;
+    nbMaxClients: number;
+    sizeInMeterSquare: number;
+    nbBeds: number;
+    bed1: string;
+    bed2: string;
+    price: number;
+    nomHotel: string;
+    createdAt: Date;
+    updatedAt: Date;
 }
 
 export interface PaymentConfirmation {

@@ -33,6 +33,13 @@ export const rooms = mysqlTable('rooms', {
     bed2: varchar('bed2', { length: 20 }),
     price: int('price').notNull(),
     nomHotel: varchar('hotel_name', { length: 20 }).notNull(),
+    beginningAt: timestamp('begin_at').notNull(),
+    endAt: timestamp('end_at').notNull(),
     createdAt: timestamp('created_at').defaultNow().notNull(),
     updatedAt: timestamp('updated_at').defaultNow().onUpdateNow().notNull(),
+});
+
+export const transactions = mysqlTable('transactions', {
+    id: varchar('id', { length: 36 }).primaryKey(),
+    status: varchar('status', { length: 20 }).notNull(),
 });

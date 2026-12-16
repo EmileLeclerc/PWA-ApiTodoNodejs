@@ -30,6 +30,8 @@ export class RoomService {
             bed2: data.bed2,
             price: data.price,
             nomHotel: data.nomHotel,
+            beginningAt: data.beginningAt,
+            endAt: data.endAt,
             createdAt: now,
             updatedAt: now
         };
@@ -49,6 +51,8 @@ export class RoomService {
         roomToUpdate.bed1 = data.bed1;
         roomToUpdate.bed2 = data.bed2;
         roomToUpdate.price = data.price;
+        roomToUpdate.beginningAt = data.beginningAt;
+        roomToUpdate.endAt = data.endAt;
         roomToUpdate.nomHotel = data.nomHotel;
         roomToUpdate.updatedAt = new Date();
 

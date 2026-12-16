@@ -29,6 +29,8 @@ export class HotelService {
 
         return response;
     }
+
+
     async confirm(paymentConfirmation: PaymentConfirmation, transactionId: string, appId: string, clientId: string) {
         const response = await hotelRepository.confirm(paymentConfirmation, transactionId, appId, clientId);
         return response;
